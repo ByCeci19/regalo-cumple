@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 ¡Feliz Cumpleaños! 🎂</title>
+    <meta name="description" content="Una sorpresa muy especial para el día más especial del año.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section" id="countdownSection">
+        <div class="glass-card">
+            <p class="pre-title">✨ Se acerca algo especial ✨</p>
+            <h1 class="main-title">¡Feliz Cumpleaños, Mi Amor!</h1>
+            <p class="subtitle">Tu regalo se desbloqueará en...</p>
+
+            <div class="countdown-timer" id="countdownTimer">
+                <div class="time-block">
+                    <div class="time-number" id="hours">00</div>
+                    <div class="time-label">Horas</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <div class="time-number" id="minutes">00</div>
+                    <div class="time-label">Minutos</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block">
+                    <div class="time-number" id="seconds">00</div>
+                    <div class="time-label">Segundos</div>
+                </div>
+            </div>
+
+            <div class="gift-teaser">
+                <div class="gift-icon">🎁</div>
+                <p>Un regalo muy especial te espera...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Reveal Section (Hidden by default) -->
+    <section class="gift-section hidden" id="giftSection">
+        <!-- Confetti canvas -->
+        <canvas id="confettiCanvas"></canvas>
+
+        <div class="gift-reveal-container">
+            <div class="gift-header">
+                <p class="gift-pre-title">🎉 ¡Ha llegado el momento! 🎉</p>
+                <h1 class="gift-main-title">¡Feliz Cumpleaños!</h1>
+                <p class="gift-love-text">Para la persona más especial del mundo</p>
+            </div>
+
+            <div class="gift-card" id="giftCard">
+                <div class="gift-card-inner">
+                    <div class="gift-image-wrapper">
+                        <img src="gift-image.png" alt="Paseo a caballo para dos" class="gift-image" id="giftImage">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="gift-details">
+                        <div class="gift-ribbon">🐴 Tu Regalo 🐴</div>
+                        <h2 class="gift-name">Paseo a Caballo para Dos</h2>
+                        <p class="gift-description">
+                            Una experiencia inolvidable juntos, cabalgando por paisajes hermosos, 
+                            sintiendo la brisa y disfrutando de la naturaleza. 
+                            Porque los mejores regalos son los que se viven. 💕
+                        </p>
+                        <div class="gift-features">
+                            <div class="feature">
+                                <span class="feature-icon">🌅</span>
+                                <span>Paisajes increíbles</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">👫</span>
+                                <span>Para los dos</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">📸</span>
+                                <span>Recuerdos únicos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="love-message">
+                <p class="love-script">Con todo mi amor ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

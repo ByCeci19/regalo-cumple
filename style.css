@@ -1,0 +1,566 @@
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+    /* Color Palette - Romantic & Warm */
+    --color-bg-start: #0f0c29;
+    --color-bg-mid: #302b63;
+    --color-bg-end: #24243e;
+    --color-accent-pink: #ff6b9d;
+    --color-accent-rose: #c44569;
+    --color-accent-gold: #f8b500;
+    --color-accent-light-gold: #ffd700;
+    --color-accent-coral: #ff7979;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.75);
+    --color-text-muted: rgba(255, 255, 255, 0.5);
+    --color-glass-bg: rgba(255, 255, 255, 0.08);
+    --color-glass-border: rgba(255, 255, 255, 0.15);
+    --color-glass-highlight: rgba(255, 255, 255, 0.25);
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-script: 'Great Vibes', cursive;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.4s ease;
+    --transition-slow: 0.8s ease;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-mid), var(--color-bg-end));
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =============================================
+   FLOATING HEARTS BACKGROUND
+   ============================================= */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    filter: blur(0.5px);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.4;
+    }
+    90% {
+        opacity: 0.1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(720deg) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* =============================================
+   COUNTDOWN SECTION
+   ============================================= */
+.countdown-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--space-xl);
+    position: relative;
+    z-index: 1;
+}
+
+.glass-card {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-3xl) var(--space-2xl);
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 var(--color-glass-highlight);
+    animation: fadeInUp 1s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255, 107, 157, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(248, 181, 0, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pre-title {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-accent-gold);
+    margin-bottom: var(--space-md);
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.main-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-accent-pink), var(--color-accent-coral), var(--color-accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2xl);
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* =============================================
+   COUNTDOWN TIMER
+   ============================================= */
+.countdown-timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+    animation: fadeInUp 1s ease-out 0.8s both;
+}
+
+.time-block {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg) var(--space-xl);
+    min-width: 100px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-medium);
+}
+
+.time-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-accent-pink), var(--color-accent-gold));
+    opacity: 0.6;
+}
+
+.time-block:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 107, 157, 0.3);
+    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.15);
+}
+
+.time-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+    transition: var(--transition-fast);
+}
+
+.time-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.time-separator {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-accent-pink);
+    animation: blink 1s ease-in-out infinite;
+    padding-bottom: 20px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+/* =============================================
+   GIFT TEASER
+   ============================================= */
+.gift-teaser {
+    animation: fadeInUp 1s ease-out 1s both;
+}
+
+.gift-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-sm);
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.gift-teaser p {
+    font-family: var(--font-script);
+    font-size: 1.4rem;
+    color: var(--color-text-secondary);
+}
+
+/* =============================================
+   GIFT REVEAL SECTION
+   ============================================= */
+.gift-section {
+    min-height: 100vh;
+    padding: var(--space-2xl) var(--space-xl);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-section.hidden {
+    display: none;
+}
+
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.gift-reveal-container {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.gift-header {
+    margin-bottom: var(--space-2xl);
+}
+
+.gift-pre-title {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--color-accent-gold);
+    margin-bottom: var(--space-sm);
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.gift-main-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-accent-pink), var(--color-accent-coral), var(--color-accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.gift-love-text {
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--color-accent-pink);
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* =============================================
+   GIFT CARD
+   ============================================= */
+.gift-card {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow:
+        0 16px 64px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 var(--color-glass-highlight);
+    animation: giftReveal 1.2s ease-out 0.6s both;
+    transition: var(--transition-medium);
+}
+
+.gift-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 24px 80px rgba(255, 107, 157, 0.2),
+        inset 0 1px 0 var(--color-glass-highlight);
+}
+
+@keyframes giftReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.gift-card-inner {
+    display: flex;
+    flex-direction: column;
+}
+
+.gift-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+}
+
+.gift-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gift-card:hover .gift-image {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(transparent, rgba(15, 12, 41, 0.9));
+    pointer-events: none;
+}
+
+.gift-details {
+    padding: var(--space-2xl);
+    position: relative;
+}
+
+.gift-ribbon {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-accent-pink), var(--color-accent-rose));
+    color: white;
+    padding: var(--space-xs) var(--space-lg);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-lg);
+    box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
+}
+
+.gift-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-md);
+    line-height: 1.2;
+}
+
+.gift-description {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--space-xl);
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gift-features {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    transition: var(--transition-fast);
+}
+
+.feature:hover {
+    background: rgba(255, 107, 157, 0.1);
+    border-color: rgba(255, 107, 157, 0.2);
+    color: var(--color-text-primary);
+}
+
+.feature-icon {
+    font-size: 1.3rem;
+}
+
+/* =============================================
+   LOVE MESSAGE
+   ============================================= */
+.love-message {
+    margin-top: var(--space-2xl);
+    animation: fadeInUp 0.8s ease-out 1.2s both;
+}
+
+.love-script {
+    font-family: var(--font-script);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--color-accent-pink);
+    text-shadow: 0 0 30px rgba(255, 107, 157, 0.3);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 640px) {
+    .countdown-timer {
+        gap: var(--space-sm);
+    }
+
+    .time-block {
+        padding: var(--space-md) var(--space-md);
+        min-width: 75px;
+    }
+
+    .time-number {
+        font-size: 2rem;
+    }
+
+    .time-separator {
+        font-size: 1.8rem;
+    }
+
+    .glass-card {
+        padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .gift-details {
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    .gift-features {
+        gap: var(--space-sm);
+    }
+
+    .feature {
+        font-size: 0.8rem;
+        padding: var(--space-xs) var(--space-md);
+    }
+
+    .gift-image-wrapper {
+        height: 220px;
+    }
+}
+
+@media (max-width: 380px) {
+    .time-block {
+        min-width: 60px;
+        padding: var(--space-sm);
+    }
+
+    .time-number {
+        font-size: 1.6rem;
+    }
+}
